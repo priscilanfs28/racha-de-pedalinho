@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Racha de Pedalinho</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Racha de Pedalinho"></canvas>
+
+      <section id="lobby" class="screen">
+        <div class="lobby-panel">
+          <p class="kicker">lago, turbo, bandeirinha</p>
+          <h1>Racha de Pedalinho</h1>
+          <div class="name-row">
+            <input id="player-name" maxlength="14" value="Capitã Pipa" aria-label="Nome do jogador" />
+            <button id="sound-toggle" class="icon-btn" type="button" aria-label="Som ligado">♪</button>
+          </div>
+          <div class="invite-board">
+            <div class="slot locked">
+              <span class="avatar">★</span>
+              <span>Você</span>
+              <strong id="you-label">Capitã Pipa</strong>
+            </div>
+            <div id="rival-slots" class="rival-slots"></div>
+          </div>
+          <div class="lobby-actions">
+            <button id="add-rival" type="button">+ amigo local</button>
+            <button id="add-bot" type="button">+ bot</button>
+            <button id="copy-invite" type="button">copiar convite</button>
+          </div>
+          <button id="start-game" class="primary" type="button">começar racha</button>
+        </div>
+      </section>
+
+      <section id="hud" class="hud hidden" aria-live="polite">
+        <div class="hud-pill">
+          <span>Pontos</span>
+          <strong id="lap-readout">1/3</strong>
+        </div>
+        <div class="hud-pill rank">
+          <span>Metros</span>
+          <strong id="rank-readout">1º</strong>
+        </div>
+        <div class="meter">
+          <span>Turbo</span>
+          <div class="meter-track"><i id="boost-bar"></i></div>
+        </div>
+        <div class="meter stamina">
+          <span>Fôlego</span>
+          <div class="meter-track"><i id="stamina-bar"></i></div>
+        </div>
+        <div class="hud-pill">
+          <span>Veloc.</span>
+          <strong id="combo-readout">x1</strong>
+        </div>
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="Pausar">Ⅱ</button>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+
+      <section id="finish" class="screen hidden">
+        <div class="finish-panel">
+          <p id="finish-kicker" class="kicker">chegada</p>
+          <h2 id="finish-title">Vitória brilhante!</h2>
+          <ol id="podium"></ol>
+          <div class="finish-actions">
+            <button id="restart-game" class="primary" type="button">correr de novo</button>
+            <button id="back-to-lobby" type="button">mudar pilotos</button>
+          </div>
+        </div>
+      </section>
+
+      <nav id="touch-controls" class="touch-controls" aria-label="Controles de toque">
+        <button data-touch="left" aria-label="Virar à esquerda">‹</button>
+        <button data-touch="pedal" class="pedal" aria-label="Pedalar">●</button>
+        <button data-touch="boost" class="boost" aria-label="Turbo">◆</button>
+        <button data-touch="right" aria-label="Virar à direita">›</button>
+      </nav>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

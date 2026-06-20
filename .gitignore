@@ -1,0 +1,6 @@
+node_modules/
+dist/
+verification/
+.codex/
+.forge-method/
+.DS_Store
